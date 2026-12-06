@@ -25,6 +25,8 @@ HEDGE_WORDS = ("maybe", "might", "could", "possibly", "perhaps", "may ")
 def main() -> None:
     if "\n" in LINE or not LINE.strip():
         raise ValueError("prediction must be one non-blank line")
+    if LINE.count(".") != 1 or not LINE.endswith("."):
+        raise ValueError("prediction must be exactly one sentence")
     text = LINE + "\n"
     if not 1 <= len(text) <= 200:
         raise ValueError("prediction fails the 1-200 char gate")
